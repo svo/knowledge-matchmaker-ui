@@ -97,6 +97,25 @@ describe("RelationshipMapView", () => {
     ).toBeInTheDocument();
   });
 
+  it("should render pointers of the same type under a single heading", () => {
+    const secondResonancePointer: Pointer = {
+      title: "Cognition in the Wild",
+      source_url: "https://example.com/cognition-in-the-wild",
+      relationship_type: "RESONANCE",
+      reason: "Extends your claim to navigation teams.",
+    };
+    render(
+      <RelationshipMapView
+        map={{ relationships: [resonancePointer, secondResonancePointer] }}
+      />
+    );
+    expect(screen.getAllByRole("heading", { name: "Resonance" })).toHaveLength(
+      1
+    );
+    expect(screen.getByText("The Extended Mind")).toBeInTheDocument();
+    expect(screen.getByText("Cognition in the Wild")).toBeInTheDocument();
+  });
+
   it("should not render group headings for empty groups", () => {
     render(<RelationshipMapView map={{ relationships: [resonancePointer] }} />);
     expect(

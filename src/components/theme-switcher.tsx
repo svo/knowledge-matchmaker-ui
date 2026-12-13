@@ -10,7 +10,17 @@ declare global {
 type ColorSchemePreference = "system" | "dark" | "light";
 
 const STORAGE_KEY = "qualis-theme";
-const modes: ColorSchemePreference[] = ["system", "dark", "light"];
+
+const nextModeAfter = (mode: ColorSchemePreference): ColorSchemePreference => {
+  switch (mode) {
+    case "system":
+      return "dark";
+    case "dark":
+      return "light";
+    default:
+      return "system";
+  }
+};
 
 export const NoFOUCScript = (storageKey: string) => {
   const [SYSTEM, DARK, LIGHT] = ["system", "dark", "light"];
@@ -61,11 +71,7 @@ const Switch = () => {
   }, [mode]);
 
   const handleModeSwitch = () => {
-    const index = modes.indexOf(mode);
-    const nextMode = modes[(index + 1) % modes.length];
-    if (nextMode) {
-      setMode(nextMode);
-    }
+    setMode(nextModeAfter(mode));
   };
   return (
     <button
